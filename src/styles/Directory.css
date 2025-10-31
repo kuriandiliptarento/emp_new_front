@@ -1,0 +1,56 @@
+.directory-container{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    /* background-color: aquamarine; */
+}
+
+.filter-btn-container{
+    width : 70%;
+    /* background-color: blue; */
+}
+
+.filter-button{
+    color: black;
+    font-family: monospace;
+    font-size: 15px;
+    background-color: rgba(255, 255, 255, 0.0);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 0;
+    padding: 0;
+    margin-bottom: 20px;
+}
+
+.filter-button:hover{
+    border-color: white;
+    /* border-bottom: 2px solid black; */
+}
+
+.card-container{
+    display: flex;
+    flex-direction: column;
+    width: 70%;
+    /* background-color: blueviolet; */
+    gap :12px;
+}
+
+.scroll-top-btn{
+    align-items: center;
+    position: fixed;
+    height: 30px;
+	/* width: 100%; */
+	/* left: 50%;   */
+	bottom: 40px;
+    justify-items: center;
+	/* height: 20px; */
+	font-size: 15px;
+	z-index: 999;
+	cursor: pointer;
+	color: rgb(0, 0, 0);
+    background-color: rgb(255, 255, 255);
+    box-shadow: 0 2px 7px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s ease-in-out;
+}

@@ -1,0 +1,35 @@
+.modal-backdrop {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  /* Ensure it's visible above everything */
+  z-index: 1000; 
+  /* The semi-transparent background color */
+  background-color: rgba(0, 0, 0, 0.6); 
+  /* Used to center the modal content */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 15px 20px;
+  border-radius: 10px;
+  /* max-width: 550px;  */
+  min-width: 500px;
+  /* Must NOT have 'position: relative' or 'position: absolute' unless needed
+     for inner elements, like the close button. */
+  z-index: 1001; /* Should be higher than the backdrop */
+  color : black
+}
+
+.close-btn{
+    cursor: pointer;
+}
+
+h2{
+    margin :0;
+}
