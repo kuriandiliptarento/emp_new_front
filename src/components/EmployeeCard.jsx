@@ -1,9 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import '../styles/EmployeeCard.css'
 
-const EmployeeCard = ({ employee }) => {
+const EmployeeCard = ({ employee, onCardClick }) => {
+    const handleClick = () => {
+    // Call the function passed from the parent, providing the current employee object
+    onCardClick(employee); 
+  };
   return (
-    <div className="employee-card">
+    <div className="employee-card" onClick={handleClick}>
       {/* <div className="info-group">
         <span className="label">Name:</span>
         <span className="value name-value">{employee.name} (ID: {employee.id})</span>
