@@ -4,6 +4,7 @@ import { FiFilter } from 'react-icons/fi';
 import '../styles/Directory.css'; 
 import FilterModal from '../features/FilterModal'
 import EmployeeCard from '../components/EmployeeCard'
+import EmployeeDetailsModal from '../components/EmployeeDetailsModal'
 
 const Directory = () => {
   // State and Logic
@@ -11,7 +12,24 @@ const Directory = () => {
   const [employees, setEmployees] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const backToTopRef = useRef(null);
+//   const backToTopRef = useRef(null);
+
+    // 🎯 NEW STATE: To control the employee details modal
+    const [isDetailsModalOpen, setIsDetailsModalOpen] = useState(false);
+
+    // 🎯 NEW STATE: To hold the data of the employee currently being viewed
+    const [currentEmployee, setCurrentEmployee] = useState(null);
+
+    // 🎯 NEW HANDLER: Opens the modal and sets the selected employee
+    const openDetailsModal = (employee) => {
+        setCurrentEmployee(employee);
+        setIsDetailsModalOpen(true);
+    };
+
+    const closeDetailsModal = () => {
+        setIsDetailsModalOpen(false);
+        setCurrentEmployee(null); // Clear the employee data when closing
+    };
 
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
   // State that holds the currently applied filters
@@ -21,7 +39,7 @@ const Directory = () => {
     endDate: '',
   }); // Initialize with empty values
 
-const handleApplyFilters = (filters) => {
+  const handleApplyFilters = (filters) => {
     // 1. Store the new filters in state
     setCurrentFilters(filters);
     
@@ -129,10 +147,8 @@ const handleApplyFilters = (filters) => {
                 <EmployeeCard 
                     // 1. Pass the individual employee object as a prop
                     employee={employee} 
-                    
-                    // 2. REQUIRED: A unique 'key' for React to track the element
-                    // Using employee.id is the best practice if it's unique
                     key={employee.id} 
+                    onCardClick={openDetailsModal}
                 />
             ))}
         </div>
@@ -143,6 +159,13 @@ const handleApplyFilters = (filters) => {
             onClose={closeFilterModal}
             onApply={handleApplyFilters}
             initialFilters={currentFilters}
+            />
+        )}
+
+        {isDetailsModalOpen && currentEmployee && (
+            <EmployeeDetailsModal
+                employee={currentEmployee}
+                onClose={closeDetailsModal}
             />
         )}
 
